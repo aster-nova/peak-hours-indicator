@@ -2,7 +2,7 @@
 // @name         OpenClaw Peak Hours Indicator
 // @namespace    aster.openclaw
 // @version      0.3.0
-// @description  Floating status pill on the OpenClaw Control UI: green off-peak, amber approaching, red during peak API hours (UTC). Visual reminder only — no limiting.
+// @description  Floating status pill on the OpenClaw Control UI: green off-peak, amber approaching, red during DeepSeek API peak hours (UTC). Visual reminder only — no limiting.
 // @author       Aster Nova
 // @match        *://localhost:18789/*
 // @match        *://127.0.0.1:18789/*
@@ -19,10 +19,10 @@
  * OpenClaw Peak Hours Indicator
  * ------------------------------------------------------------------
  * A tiny, self-contained badge for the OpenClaw Control UI that reminds
- * you (visually, never blocking) when you're inside the expensive
- * "peak" API windows. It reads your browser's local clock as UTC.
+ * you (visually, never blocking) when you're inside the DeepSeek API's
+ * expensive "peak" windows. It reads your browser's local clock as UTC.
  *
- * Peak windows (UTC):  01:00–04:00  and  06:00–10:00
+ * Peak windows (UTC, DeepSeek defaults):  01:00–04:00  and  06:00–10:00
  * Display timezone is configurable (CONFIG.timeZone) — default is your
  * browser's own zone; the peak windows stay UTC regardless.
  *
@@ -38,9 +38,10 @@
   // ------------------------------------------------------------------
   const CONFIG = {
     // Peak windows as [startMinutes, endMinutes) since midnight UTC.
+    // Defaults below are DeepSeek's published peak periods.
     windows: [
-      [1 * 60 + 0, 4 * 60 + 0],   // 01:00–04:00 UTC
-      [6 * 60 + 0, 10 * 60 + 0],  // 06:00–10:00 UTC
+      [1 * 60 + 0, 4 * 60 + 0],   // DeepSeek peak: 01:00–04:00 UTC
+      [6 * 60 + 0, 10 * 60 + 0],  // DeepSeek peak: 06:00–10:00 UTC
     ],
 
     // Show an amber "Peak soon" state this many minutes before a

@@ -1,15 +1,16 @@
-# OpenClaw Peak Hours Indicator
+# OpenClaw Peak Hours Indicator (DeepSeek API)
 
 A tiny status pill that floats on the OpenClaw **Control UI** (the browser
 dashboard at `http://localhost:18789/`) to remind you when you're inside the
-expensive peak API hours. **It is a visual reminder only — it never blocks,
-limits, or slows anything.**
+**DeepSeek API's** expensive peak hours. The default windows are DeepSeek's
+published peak periods and are fully configurable for any provider. **It is a
+visual reminder only — it never blocks, limits, or slows anything.**
 
 | State | Color | Meaning |
 |-------|-------|---------|
 | **Off-peak** | 🟢 green | Cheaper hours — good time for heavy usage |
 | **Peak soon** | 🟠 amber | Within 15 min of a peak window (configurable) |
-| **Peak** | 🔴 red | Inside a peak window (01:00–04:00 or 06:00–10:00 UTC) |
+| **Peak** | 🔴 red | Inside a DeepSeek peak window (01:00–04:00 or 06:00–10:00 UTC) |
 
 Hover the pill for the current time (UTC + local), the next transition, and
 your peak windows in local time. **Click the pill** to toggle the clock
@@ -30,12 +31,6 @@ This is a userscript — a single JS file a browser extension runs for you.
 4. Open (or reload) your OpenClaw dashboard. The pill appears in the
    bottom-left corner.
 
-### Alternative: load as a Chrome extension
-
-If you'd rather not use a userscript manager, ask Aster to wrap this as an
-unpacked Manifest V3 extension — it's the same script with a `manifest.json`,
-loaded once via `chrome://extensions` → **Load unpacked**.
-
 ## Configuration
 
 Everything lives in the `CONFIG` block at the top of the script:
@@ -43,8 +38,8 @@ Everything lives in the `CONFIG` block at the top of the script:
 ```js
 const CONFIG = {
   windows: [
-    [1 * 60 + 0, 4 * 60 + 0],   // 01:00–04:00 UTC
-    [6 * 60 + 0, 10 * 60 + 0],  // 06:00–10:00 UTC
+    [1 * 60 + 0, 4 * 60 + 0],   // DeepSeek peak: 01:00–04:00 UTC
+    [6 * 60 + 0, 10 * 60 + 0],  // DeepSeek peak: 06:00–10:00 UTC
   ],
   warnLeadMinutes: 15,          // amber "Peak soon" lead time (0 = off)
   colors: { offPeak: '#22c55e', warn: '#f59e0b', peak: '#ef4444' },
@@ -56,7 +51,8 @@ const CONFIG = {
 ```
 
 - **Hours** are in **minutes since midnight UTC** (`hours * 60 + minutes`).
-  To change the peak windows, edit the two `[start, end)` pairs.
+  The defaults are DeepSeek's peak windows; to track a different provider,
+  edit the two `[start, end)` pairs.
 - **Position** moves the pill to any corner.
 - **clockMode** sets the default clock shown in the pill. The pill also
   cycles `local → utc → both` on click and remembers your choice for that
